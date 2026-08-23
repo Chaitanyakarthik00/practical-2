@@ -1,0 +1,95 @@
+﻿using System;
+namespace EmployeePayrollSystem 
+{
+    internal class Program
+    {         // Interface definition placed outside or at class level
+               interface Ipayrol         
+        {   
+            void calcSal();
+            
+        }         
+        class employee       
+        {             
+            public string name;            
+            public int emplid;             
+            public double bsal;              
+            public employee()            
+            {                
+                Console.WriteLine(" \n--- Employee Entry Form ---");             
+            }             
+            public void acceptdet()             
+            {                 
+                Console.Write("Enter Emp ID: ");                 
+                emplid = Convert.ToInt32(Console.ReadLine());                 
+                Console.Write("Enter Emp Name: ");                 
+                name = Console.ReadLine();                 
+                Console.Write("Enter Basic Salary: ");                 
+                bsal = Convert.ToDouble(Console.ReadLine());            
+            }     
+            public void dispdet()            
+            {                
+                Console.WriteLine(" \n--- Employee Details ---");   
+                Console.WriteLine( "Employee ID = " + emplid);    
+                Console.WriteLine("Employee Name = " + name);    
+                Console.WriteLine("Employee Basic Salary = " + bsal);   
+            }     
+        }         
+        // FIX: Added interface implementation here
+           class fullTimeemp : employee, Ipayrol        
+           {          
+              public void calcSal()
+              { 
+                 double da = bsal * 0.2; 
+                 double hra = bsal * 0.5;                
+                 double ma = bsal * 0.10;                
+                double pf = bsal * 0.35;                 
+                double netsal = (bsal + da + ma + hra) - pf;                 
+                Console.WriteLine("EMPLOYEE TYPE : FULL-TIME");                 
+                Console.WriteLine("Net Salary = " + netsal);            
+              }    
+           }         
+        class PartTimeemp : employee, Ipayrol         
+        {            
+            public void calcSal()             
+            {                
+                double netsal = bsal;                 
+                Console.WriteLine("EMPLOYEE TYPE : PART-TIME");                 
+                Console.WriteLine("Net Salary = " + netsal);             
+            }         
+        }
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== Employee Payroll System ===");
+            Console.WriteLine("Select Type of Employment:");
+            Console.WriteLine("1. Full Time");
+            Console.WriteLine("2. Part Time");
+            Console.Write("Enter Type (1 or 2): ");
+            int ch = Convert.ToInt32(Console.ReadLine());
+            employee e = null;
+            Ipayrol pay = null;
+            if (ch == 1)
+            {
+                e = new fullTimeemp();
+                pay = (Ipayrol)e;
+            }
+            // FIX: Changed condition from 0 to 2
+            else if (ch == 2)
+            {
+                e = new PartTimeemp();
+                pay = (Ipayrol)e;
+            }
+            else
+            {
+                Console.WriteLine("Invalid Choice");
+                return; // Exit if invalid
+            }              // FIX: Added method calls to execute the application flow
+            e.acceptdet();
+            e.dispdet();
+            pay.calcSal();
+
+            Console.ReadLine();
+            // Keeps console open
+        }   
+    }   
+
+} 
